@@ -539,7 +539,14 @@ class Ha360CameraCard extends HTMLElement {
     return Math.max(3, Math.ceil(Number(this.config?.height || 520) / 50));
   }
 
+  // Home Assistant detaches and re-attaches cards (view switches, closing the editor,
+  // layout reflows). disconnectedCallback tears everything down, so rebuild on re-attach.
+  connectedCallback() {
+    if (this.config && this._hass && !this._rendered) this._render();
+  }
+
   disconnectedCallback() {
+    this._rendered = false;
     if (this._raf) cancelAnimationFrame(this._raf);
     if (this._valuesOverlayTimer) clearTimeout(this._valuesOverlayTimer);
     if (this._imageRefreshTimer) clearInterval(this._imageRefreshTimer);
