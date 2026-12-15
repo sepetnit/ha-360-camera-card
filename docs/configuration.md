@@ -12,6 +12,7 @@
 | Option | Default | Description |
 |---|---:|---|
 | `title` | `360° Camera` | Card title |
+| `language` | `auto` | UI language: `auto` (follows Home Assistant), `de`, `en` or `he` (Hebrew, right-to-left). Other languages fall back to English. |
 | `camera_profile` | `generic` | Camera defaults |
 | `height` | `520` | Viewer height in pixels |
 | `projection` | `hemisphere` | Projection mode |

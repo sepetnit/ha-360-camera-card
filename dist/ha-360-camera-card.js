@@ -70,10 +70,384 @@ const CAMERA_PROFILES = {
   },
 };
 
+const HA360_TRANSLATIONS = {
+  de: {
+    err_no_source: "Bitte 'whep_url', 'url' oder 'image_url' konfigurieren.",
+    stream_status: "Streamstatus",
+    stage_label: "360 Grad Kameraansicht",
+    static_image_alt: "Statisches 360°-Bild",
+    loading: "Stream wird geladen …",
+    source_start_failed: "Quelle konnte nicht gestartet werden: {error}",
+    video_error: "Videofehler.",
+    video_error_code: "Videofehler (Code {code}).",
+    up: "Nach oben",
+    left: "Nach links",
+    home: "Startansicht",
+    right: "Nach rechts",
+    down: "Nach unten",
+    saved_views: "Gespeicherte Ansichten",
+    open_image_label: "Statisches Bild öffnen",
+    open_image_title: "JPG/PNG öffnen",
+    manage_views: "Ansichten verwalten",
+    current_values_label: "Aktuelle Ansichtswerte",
+    show_values_title: "Aktuelle Werte anzeigen",
+    zoom_in: "Vergrößern",
+    zoom_out: "Verkleinern",
+    save_view: "Ansicht speichern",
+    name: "Name",
+    name_placeholder: "z. B. Einfahrt",
+    icon: "Symbol",
+    save: "Speichern",
+    overwrite: "Überschreiben",
+    delete: "Löschen",
+    close: "Schließen",
+    max_views: "Es können maximal {max} Ansichten gespeichert werden.",
+    enter_name: "Bitte einen Namen für die Ansicht eingeben.",
+    view_saved: "Ansicht „{name}“ gespeichert.",
+    select_view_first: "Bitte zuerst eine gespeicherte Ansicht auswählen.",
+    yaml_view_edit: "Feste YAML-Ansichten können nur im Karteneditor geändert werden.",
+    view_overwritten: "Ansicht „{name}“ überschrieben.",
+    yaml_view_delete: "Feste YAML-Ansichten können nur im Karteneditor gelöscht werden.",
+    view_deleted: "Ansicht „{name}“ gelöscht.",
+    media_source_unresolved: "Home Assistant Media Source kann nicht aufgelöst werden.",
+    no_image_url: "Keine Bild-URL konfiguriert.",
+    image_load_failed: "Bild konnte nicht geladen werden. Prüfe URL, Rechte und CORS.",
+    choose_image_file: "Bitte eine JPG-, PNG- oder WebP-Datei auswählen.",
+    image_opened: "Bild geöffnet: {file}",
+    copied_yaml: "{name} als YAML in die Zwischenablage kopiert.",
+    copy_failed: "Kopieren nicht möglich. Browser-Berechtigung für die Zwischenablage prüfen.",
+    webgl_unsupported: "WebGL wird von diesem Browser nicht unterstützt.",
+    webgl_blocked: "Der Browser blockiert den Videostream als WebGL-Textur. Prüfe HTTPS, CORS und denselben Ursprung.",
+    whep_http: "WHEP antwortet mit HTTP {status}",
+    help: "GitHub-Hilfe öffnen",
+    version_build: "Version / Build",
+    general: "Allgemein",
+    title: "Titel",
+    language: "Sprache",
+    language_auto: "Automatisch (Home Assistant)",
+    source_type: "Quellentyp",
+    src_auto: "Automatisch",
+    src_video: "Video-URL",
+    src_image: "Statisches Bild (JPG/PNG)",
+    camera_profile: "Kameraprofil",
+    profile_generic: "Generic",
+    profile_generic_circular: "Generic circular fisheye",
+    height: "Höhe",
+    step: "Schrittweite",
+    profile_home_views: "Kameraprofil, Home & Ansichten",
+    tab_home: "Home-Position",
+    home_hint: "Diese Werte verwendet die Home-Taste.",
+    use_current_home: "Aktuelle Darstellung als Home übernehmen",
+    presets_hint: "Diese Ansichten werden in der Karten-YAML gespeichert.",
+    add_preset: "Neue feste Ansicht",
+    temp_views: "Temporäre Ansichten",
+    temp_hint: "Mit „Übernehmen“ wird die Ansicht fest in der YAML-Konfiguration gespeichert.",
+    keep: "Übernehmen",
+    discard: "Verwerfen",
+    view_n: "Ansicht {n}",
+    display_controls: "Darstellung und Bedienung",
+    show_controls: "Bedienelemente anzeigen",
+    keyboard: "Tastatursteuerung",
+    preset_editor: "Temporäre Ansicht in der Karte speichern",
+    mirror: "Bild spiegeln",
+    muted: "Stream stummschalten",
+    pick_media: "Bild aus Medien auswählen",
+    image_url_manual: "Bild-URL / manueller Pfad",
+    image_refresh: "Aktualisierung (Sek., 0 = aus)",
+    media_hint: "Über die Medienauswahl kannst du Bilder per Maus aus Home Assistants Medienbrowser wählen. Alternativ: /local/snapshots/last_motion.jpg.",
+    video_url: "Video-URL",
+    whep_url: "WHEP-URL",
+    alt_image_url: "Alternative Bild-URL",
+    g6_wall: "G6 Pro 360 Wandkalibrierung übernehmen",
+    calib_hint: "Alle Werte des gewählten Kameraprofils sind sichtbar und direkt änderbar.",
+    restore_profile: "Gespeicherte Profilwerte wiederherstellen",
+    projection: "Projektion",
+    fisheye_fov: "Fisheye-FOV",
+    circle_radius: "Kreisradius",
+    center_x: "Mittelpunkt X",
+    center_y: "Mittelpunkt Y",
+    rotate: "Bilddrehung",
+    invert_mouse_x: "Maus X invertieren",
+    invert_mouse_y: "Maus Y invertieren",
+    invert_controls_x: "Bedienung X invertieren",
+    invert_controls_y: "Bedienung Y invertieren",
+    mounting: "Kameramontage",
+    mounting_hint: "Passt Maus-, Touch-, Tastatur- und Buttonsteuerung an die Einbaulage an. Die Bildkalibrierung bleibt unverändert.",
+    installation: "Installation",
+    rotation: "Drehung",
+    mount_ceiling: "Nach unten / normale Montage",
+    mount_up: "Nach oben",
+    mount_wall: "Wand",
+    mount_roof: "Dach / Schräge",
+    mount_custom: "Benutzerdefiniert",
+    tilt: "Neigungswinkel (°)",
+    mount_yaw: "Montage-Yaw",
+    mount_pitch: "Montage-Pitch",
+    mount_roll: "Montage-Roll",
+    mounting_note: "Die Steuerachsen werden entsprechend der optischen Kameraachse gekippt. Die normale Montage nach unten bleibt unverändert.",
+  },
+  en: {
+    err_no_source: "Please configure 'whep_url', 'url' or 'image_url'.",
+    stream_status: "Stream status",
+    stage_label: "360° camera view",
+    static_image_alt: "Static 360° image",
+    loading: "Loading stream …",
+    source_start_failed: "Could not start the source: {error}",
+    video_error: "Video error.",
+    video_error_code: "Video error (code {code}).",
+    up: "Up",
+    left: "Left",
+    home: "Home view",
+    right: "Right",
+    down: "Down",
+    saved_views: "Saved views",
+    open_image_label: "Open static image",
+    open_image_title: "Open JPG/PNG",
+    manage_views: "Manage views",
+    current_values_label: "Current view values",
+    show_values_title: "Show current values",
+    zoom_in: "Zoom in",
+    zoom_out: "Zoom out",
+    save_view: "Save view",
+    name: "Name",
+    name_placeholder: "e.g. Driveway",
+    icon: "Icon",
+    save: "Save",
+    overwrite: "Overwrite",
+    delete: "Delete",
+    close: "Close",
+    max_views: "You can save at most {max} views.",
+    enter_name: "Please enter a name for the view.",
+    view_saved: "View \"{name}\" saved.",
+    select_view_first: "Please select a saved view first.",
+    yaml_view_edit: "Fixed YAML views can only be changed in the card editor.",
+    view_overwritten: "View \"{name}\" overwritten.",
+    yaml_view_delete: "Fixed YAML views can only be deleted in the card editor.",
+    view_deleted: "View \"{name}\" deleted.",
+    media_source_unresolved: "Cannot resolve the Home Assistant media source.",
+    no_image_url: "No image URL configured.",
+    image_load_failed: "Could not load the image. Check the URL, permissions and CORS.",
+    choose_image_file: "Please choose a JPG, PNG or WebP file.",
+    image_opened: "Image opened: {file}",
+    copied_yaml: "{name} copied to the clipboard as YAML.",
+    copy_failed: "Copy failed. Check the browser's clipboard permission.",
+    webgl_unsupported: "This browser does not support WebGL.",
+    webgl_blocked: "The browser blocks the video stream as a WebGL texture. Check HTTPS, CORS and same origin.",
+    whep_http: "WHEP responded with HTTP {status}",
+    help: "Open GitHub help",
+    version_build: "Version / Build",
+    general: "General",
+    title: "Title",
+    language: "Language",
+    language_auto: "Automatic (Home Assistant)",
+    source_type: "Source type",
+    src_auto: "Automatic",
+    src_video: "Video URL",
+    src_image: "Static image (JPG/PNG)",
+    camera_profile: "Camera profile",
+    profile_generic: "Generic",
+    profile_generic_circular: "Generic circular fisheye",
+    height: "Height",
+    step: "Step size",
+    profile_home_views: "Camera profile, home & views",
+    tab_home: "Home position",
+    home_hint: "The home button uses these values.",
+    use_current_home: "Use the current view as home",
+    presets_hint: "These views are stored in the card YAML.",
+    add_preset: "New fixed view",
+    temp_views: "Temporary views",
+    temp_hint: "\"Keep\" stores the view permanently in the YAML configuration.",
+    keep: "Keep",
+    discard: "Discard",
+    view_n: "View {n}",
+    display_controls: "Display and controls",
+    show_controls: "Show controls",
+    keyboard: "Keyboard control",
+    preset_editor: "Save temporary views in the card",
+    mirror: "Mirror image",
+    muted: "Mute stream",
+    pick_media: "Choose image from media",
+    image_url_manual: "Image URL / manual path",
+    image_refresh: "Refresh (s, 0 = off)",
+    media_hint: "Use the media picker to choose images from Home Assistant's media browser. Alternatively: /local/snapshots/last_motion.jpg.",
+    video_url: "Video URL",
+    whep_url: "WHEP URL",
+    alt_image_url: "Fallback image URL",
+    g6_wall: "Apply G6 Pro 360 wall calibration",
+    calib_hint: "All values of the selected camera profile are shown and can be edited directly.",
+    restore_profile: "Restore the profile's stored values",
+    projection: "Projection",
+    fisheye_fov: "Fisheye FOV",
+    circle_radius: "Circle radius",
+    center_x: "Center X",
+    center_y: "Center Y",
+    rotate: "Image rotation",
+    invert_mouse_x: "Invert mouse X",
+    invert_mouse_y: "Invert mouse Y",
+    invert_controls_x: "Invert controls X",
+    invert_controls_y: "Invert controls Y",
+    mounting: "Camera mounting",
+    mounting_hint: "Adapts mouse, touch, keyboard and button control to the mounting position. Image calibration stays unchanged.",
+    installation: "Installation",
+    rotation: "Rotation",
+    mount_ceiling: "Facing down / normal mounting",
+    mount_up: "Facing up",
+    mount_wall: "Wall",
+    mount_roof: "Roof / slope",
+    mount_custom: "Custom",
+    tilt: "Tilt angle (°)",
+    mount_yaw: "Mounting yaw",
+    mount_pitch: "Mounting pitch",
+    mount_roll: "Mounting roll",
+    mounting_note: "The control axes are tilted to match the camera's optical axis. Normal downward mounting stays unchanged.",
+  },
+  he: {
+    err_no_source: "יש להגדיר 'whep_url', 'url' או 'image_url'.",
+    stream_status: "מצב השידור",
+    stage_label: "תצוגת מצלמה 360°",
+    static_image_alt: "תמונת 360° סטטית",
+    loading: "טוען שידור…",
+    source_start_failed: "לא ניתן להפעיל את המקור: {error}",
+    video_error: "שגיאת וידאו.",
+    video_error_code: "שגיאת וידאו (קוד {code}).",
+    up: "למעלה",
+    left: "שמאלה",
+    home: "תצוגת בית",
+    right: "ימינה",
+    down: "למטה",
+    saved_views: "תצוגות שמורות",
+    open_image_label: "פתיחת תמונה סטטית",
+    open_image_title: "פתיחת JPG/PNG",
+    manage_views: "ניהול תצוגות",
+    current_values_label: "ערכי התצוגה הנוכחית",
+    show_values_title: "הצגת הערכים הנוכחיים",
+    zoom_in: "הגדלה",
+    zoom_out: "הקטנה",
+    save_view: "שמירת תצוגה",
+    name: "שם",
+    name_placeholder: "לדוגמה: כניסה",
+    icon: "סמל",
+    save: "שמירה",
+    overwrite: "החלפה",
+    delete: "מחיקה",
+    close: "סגירה",
+    max_views: "ניתן לשמור עד {max} תצוגות.",
+    enter_name: "יש להזין שם לתצוגה.",
+    view_saved: "התצוגה \"{name}\" נשמרה.",
+    select_view_first: "יש לבחור קודם תצוגה שמורה.",
+    yaml_view_edit: "תצוגות קבועות מ-YAML ניתנות לשינוי רק בעורך הכרטיס.",
+    view_overwritten: "התצוגה \"{name}\" הוחלפה.",
+    yaml_view_delete: "תצוגות קבועות מ-YAML ניתנות למחיקה רק בעורך הכרטיס.",
+    view_deleted: "התצוגה \"{name}\" נמחקה.",
+    media_source_unresolved: "לא ניתן לפענח את מקור המדיה של Home Assistant.",
+    no_image_url: "לא הוגדרה כתובת URL לתמונה.",
+    image_load_failed: "לא ניתן לטעון את התמונה. יש לבדוק את כתובת ה-URL, ההרשאות ו-CORS.",
+    choose_image_file: "יש לבחור קובץ JPG, PNG או WebP.",
+    image_opened: "התמונה נפתחה: {file}",
+    copied_yaml: "{name} הועתק ללוח כ-YAML.",
+    copy_failed: "ההעתקה נכשלה. יש לבדוק את הרשאת הגישה ללוח בדפדפן.",
+    webgl_unsupported: "הדפדפן הזה אינו תומך ב-WebGL.",
+    webgl_blocked: "הדפדפן חוסם את שידור הווידאו כמרקם WebGL. יש לבדוק HTTPS, CORS ומקור זהה (same origin).",
+    whep_http: "WHEP החזיר HTTP {status}",
+    help: "פתיחת העזרה ב-GitHub",
+    version_build: "גרסה / Build",
+    general: "כללי",
+    title: "כותרת",
+    language: "שפה",
+    language_auto: "אוטומטי (Home Assistant)",
+    source_type: "סוג מקור",
+    src_auto: "אוטומטי",
+    src_video: "כתובת URL של וידאו",
+    src_image: "תמונה סטטית (JPG/PNG)",
+    camera_profile: "פרופיל מצלמה",
+    profile_generic: "כללי",
+    profile_generic_circular: "עין דג עגולה כללית",
+    height: "גובה",
+    step: "גודל צעד",
+    profile_home_views: "פרופיל מצלמה, בית ותצוגות",
+    tab_home: "מיקום בית",
+    home_hint: "כפתור הבית משתמש בערכים אלה.",
+    use_current_home: "הגדרת התצוגה הנוכחית כבית",
+    presets_hint: "תצוגות אלה נשמרות ב-YAML של הכרטיס.",
+    add_preset: "תצוגה קבועה חדשה",
+    temp_views: "תצוגות זמניות",
+    temp_hint: "לחיצה על \"קיבוע\" שומרת את התצוגה באופן קבוע בתצורת ה-YAML.",
+    keep: "קיבוע",
+    discard: "הסרה",
+    view_n: "תצוגה {n}",
+    display_controls: "תצוגה ופקדים",
+    show_controls: "הצגת פקדים",
+    keyboard: "שליטה במקלדת",
+    preset_editor: "שמירת תצוגות זמניות בכרטיס",
+    mirror: "שיקוף התמונה",
+    muted: "השתקת השידור",
+    pick_media: "בחירת תמונה מהמדיה",
+    image_url_manual: "כתובת URL של תמונה / נתיב ידני",
+    image_refresh: "רענון (שניות, 0 = כבוי)",
+    media_hint: "בעזרת בורר המדיה אפשר לבחור תמונות מדפדפן המדיה של Home Assistant. לחלופין: /local/snapshots/last_motion.jpg.",
+    video_url: "כתובת URL של וידאו",
+    whep_url: "כתובת WHEP",
+    alt_image_url: "כתובת URL חלופית לתמונה",
+    g6_wall: "החלת כיול קיר של G6 Pro 360",
+    calib_hint: "כל הערכים של פרופיל המצלמה הנבחר מוצגים וניתנים לעריכה ישירה.",
+    restore_profile: "שחזור ערכי הפרופיל השמורים",
+    projection: "הטלה",
+    fisheye_fov: "FOV של עין הדג",
+    circle_radius: "רדיוס המעגל",
+    center_x: "מרכז X",
+    center_y: "מרכז Y",
+    rotate: "סיבוב התמונה",
+    invert_mouse_x: "היפוך ציר X של העכבר",
+    invert_mouse_y: "היפוך ציר Y של העכבר",
+    invert_controls_x: "היפוך ציר X של הפקדים",
+    invert_controls_y: "היפוך ציר Y של הפקדים",
+    mounting: "התקנת המצלמה",
+    mounting_hint: "מתאים את השליטה בעכבר, במגע, במקלדת ובכפתורים למיקום ההתקנה. כיול התמונה אינו משתנה.",
+    installation: "אופן התקנה",
+    rotation: "סיבוב",
+    mount_ceiling: "כלפי מטה / התקנה רגילה",
+    mount_up: "כלפי מעלה",
+    mount_wall: "קיר",
+    mount_roof: "גג / שיפוע",
+    mount_custom: "מותאם אישית",
+    tilt: "זווית הטיה (°)",
+    mount_yaw: "Yaw של ההתקנה",
+    mount_pitch: "Pitch של ההתקנה",
+    mount_roll: "Roll של ההתקנה",
+    mounting_note: "צירי השליטה מוטים בהתאם לציר האופטי של המצלמה. ההתקנה הרגילה כלפי מטה אינה משתנה.",
+  },
+};
+
+const HA360_LANGUAGE_NAMES = { de: "Deutsch", en: "English", he: "עברית" };
+const HA360_RTL_LANGUAGES = ["he"];
+
+// Explicit `language` config wins, then Home Assistant's UI language; unknown languages fall back to English.
+function ha360Language(config, hass) {
+  const requested = String(
+    (config?.language && config.language !== "auto" ? config.language : "")
+      || hass?.locale?.language || hass?.language || document.documentElement.lang || "en"
+  ).toLowerCase().split(/[-_]/)[0];
+  const normalized = requested === "iw" ? "he" : requested;
+  return HA360_TRANSLATIONS[normalized] ? normalized : "en";
+}
+
+function ha360Translate(language, key, vars = {}) {
+  const text = HA360_TRANSLATIONS[language]?.[key] ?? HA360_TRANSLATIONS.en[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
+}
+
+function ha360Direction(language) {
+  return HA360_RTL_LANGUAGES.includes(language) ? "rtl" : "ltr";
+}
+
 class Ha360CameraCard extends HTMLElement {
+  _t(key, vars) {
+    return ha360Translate(ha360Language(this.config, this._hass), key, vars);
+  }
+
   setConfig(config) {
     if (!config || (!config.url && !config.whep_url && !config.image_url)) {
-      throw new Error("Bitte 'whep_url', 'url' oder 'image_url' konfigurieren.");
+      throw new Error(ha360Translate(ha360Language(config, this._hass), "err_no_source"));
     }
 
     const selectedProfile = CAMERA_PROFILES[config.camera_profile] || CAMERA_PROFILES.generic;
@@ -184,17 +558,17 @@ class Ha360CameraCard extends HTMLElement {
   async _render() {
     this._rendered = true;
     this.innerHTML = `
-      <ha-card>
+      <ha-card dir="${ha360Direction(ha360Language(this.config, this._hass))}">
         <div class="header">
           <div class="title">${this._escape(this.config.title)} <span class="version-badge">v${HA360_VERSION}</span></div>
-          <div class="status" title="Streamstatus">●</div>
+          <div class="status" title="${this._t("stream_status")}">●</div>
         </div>
-        <div class="stage" tabindex="0" aria-label="360 Grad Kameraansicht">
+        <div class="stage" tabindex="0" aria-label="${this._t("stage_label")}">
           <canvas></canvas>
           <video playsinline ${this.config.muted ? "muted" : ""}></video>
-          <img class="static-source" alt="Statisches 360°-Bild" crossorigin="anonymous">
+          <img class="static-source" alt="${this._t("static_image_alt")}" crossorigin="anonymous">
           ${this.config.image_browse ? `<input class="image-file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>` : ""}
-          <div class="message">Stream wird geladen …</div>
+          <div class="message">${this._t("loading")}</div>
           <div class="values-overlay" aria-live="polite"></div>
           ${this.config.preset_editor ? this._presetEditorHtml() : ""}
           ${this.config.controls ? this._controlsHtml() : ""}
@@ -239,7 +613,7 @@ class Ha360CameraCard extends HTMLElement {
         if (this.config.autoplay) await this._video.play();
       }
     } catch (err) {
-      this._setError(`Quelle konnte nicht gestartet werden: ${err.message}`);
+      this._setError(this._t("source_start_failed", { error: err.message }));
     }
 
     this._video.addEventListener("playing", () => {
@@ -251,7 +625,7 @@ class Ha360CameraCard extends HTMLElement {
     });
     this._video.addEventListener("error", () => {
       const code = this._video.error?.code;
-      this._setError(`Videofehler${code ? ` (Code ${code})` : ""}.`);
+      this._setError(code ? this._t("video_error_code", { code }) : this._t("video_error"));
     });
     this._imageFileInput?.addEventListener("change", (ev) => this._loadLocalImageFile(ev));
 
@@ -261,21 +635,21 @@ class Ha360CameraCard extends HTMLElement {
   _controlsHtml() {
     return `
       <div class="pad">
-        <button type="button" data-action="up" aria-label="Nach oben"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
-        <button type="button" data-action="left" aria-label="Nach links" title="Nach links"><ha-icon icon="mdi:rotate-left"></ha-icon></button>
-        <button type="button" data-action="home" aria-label="Startansicht" title="Startansicht"><ha-icon icon="mdi:home"></ha-icon></button>
-        <button type="button" data-action="right" aria-label="Nach rechts" title="Nach rechts"><ha-icon icon="mdi:rotate-right"></ha-icon></button>
-        <button type="button" data-action="down" aria-label="Nach unten"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
+        <button type="button" data-action="up" aria-label="${this._t("up")}"><ha-icon icon="mdi:chevron-up"></ha-icon></button>
+        <button type="button" data-action="left" aria-label="${this._t("left")}" title="${this._t("left")}"><ha-icon icon="mdi:rotate-left"></ha-icon></button>
+        <button type="button" data-action="home" aria-label="${this._t("home")}" title="${this._t("home")}"><ha-icon icon="mdi:home"></ha-icon></button>
+        <button type="button" data-action="right" aria-label="${this._t("right")}" title="${this._t("right")}"><ha-icon icon="mdi:rotate-right"></ha-icon></button>
+        <button type="button" data-action="down" aria-label="${this._t("down")}"><ha-icon icon="mdi:chevron-down"></ha-icon></button>
       </div>
       <div class="presets">
-        <div class="preset-buttons" aria-label="Gespeicherte Ansichten"></div>
-        ${this.config.image_browse ? `<button type="button" data-action="browse-image" aria-label="Statisches Bild öffnen" title="JPG/PNG öffnen"><ha-icon icon="mdi:image-search-outline"></ha-icon></button>` : ""}
-        ${this.config.preset_editor ? `<button type="button" data-action="preset-editor" aria-label="Ansichten verwalten" title="Ansichten verwalten"><ha-icon icon="mdi:square-edit-outline"></ha-icon></button>` : ""}
-        <button type="button" data-action="show-values" aria-label="Aktuelle Ansichtswerte" title="Aktuelle Werte anzeigen"><ha-icon icon="mdi:information-outline"></ha-icon></button>
+        <div class="preset-buttons" aria-label="${this._t("saved_views")}"></div>
+        ${this.config.image_browse ? `<button type="button" data-action="browse-image" aria-label="${this._t("open_image_label")}" title="${this._t("open_image_title")}"><ha-icon icon="mdi:image-search-outline"></ha-icon></button>` : ""}
+        ${this.config.preset_editor ? `<button type="button" data-action="preset-editor" aria-label="${this._t("manage_views")}" title="${this._t("manage_views")}"><ha-icon icon="mdi:square-edit-outline"></ha-icon></button>` : ""}
+        <button type="button" data-action="show-values" aria-label="${this._t("current_values_label")}" title="${this._t("show_values_title")}"><ha-icon icon="mdi:information-outline"></ha-icon></button>
       </div>
       <div class="zoom">
-        <button type="button" data-action="zoom-in" aria-label="Vergrößern"><ha-icon icon="mdi:plus"></ha-icon></button>
-        <button type="button" data-action="zoom-out" aria-label="Verkleinern"><ha-icon icon="mdi:minus"></ha-icon></button>
+        <button type="button" data-action="zoom-in" aria-label="${this._t("zoom_in")}"><ha-icon icon="mdi:plus"></ha-icon></button>
+        <button type="button" data-action="zoom-out" aria-label="${this._t("zoom_out")}"><ha-icon icon="mdi:minus"></ha-icon></button>
       </div>
     `;
   }
@@ -283,19 +657,19 @@ class Ha360CameraCard extends HTMLElement {
   _presetEditorHtml() {
     return `
       <div class="preset-editor" hidden>
-        <div class="preset-editor-title">Ansicht speichern</div>
-        <label>Name
-          <input class="preset-name" type="text" maxlength="24" placeholder="z. B. Einfahrt">
+        <div class="preset-editor-title">${this._t("save_view")}</div>
+        <label>${this._t("name")}
+          <input class="preset-name" type="text" maxlength="24" placeholder="${this._t("name_placeholder")}">
         </label>
-        <label>Symbol
+        <label>${this._t("icon")}
           <ha-icon-picker class="preset-icon" value="mdi:camera-marker"></ha-icon-picker>
         </label>
         <div class="preset-editor-actions">
-          <button type="button" class="text-button" data-preset-command="save">Speichern</button>
-          <button type="button" class="text-button" data-preset-command="overwrite">Überschreiben</button>
-          <button type="button" class="text-button danger" data-preset-command="delete">Löschen</button>
+          <button type="button" class="text-button" data-preset-command="save">${this._t("save")}</button>
+          <button type="button" class="text-button" data-preset-command="overwrite">${this._t("overwrite")}</button>
+          <button type="button" class="text-button danger" data-preset-command="delete">${this._t("delete")}</button>
         </div>
-        <button type="button" class="preset-close" data-preset-command="close" aria-label="Schließen"><ha-icon icon="mdi:close"></ha-icon></button>
+        <button type="button" class="preset-close" data-preset-command="close" aria-label="${this._t("close")}"><ha-icon icon="mdi:close"></ha-icon></button>
       </div>
     `;
   }
@@ -309,7 +683,9 @@ class Ha360CameraCard extends HTMLElement {
         padding: 12px 16px 10px;
       }
       .title { font-size: 16px; font-weight: 600; }
-      .version-badge { font-size: 11px; font-weight: 500; opacity: .55; margin-left: 6px; }
+      .version-badge { font-size: 11px; font-weight: 500; opacity: .55; margin-inline-start: 6px; }
+      /* The direction pad, zoom buttons and numeric overlay stay left-to-right in RTL languages. */
+      .pad, .zoom, .values-overlay { direction: ltr; }
       .status { opacity: .35; font-size: 12px; }
       .status.ok { opacity: 1; }
       .stage {
@@ -513,12 +889,12 @@ class Ha360CameraCard extends HTMLElement {
   _saveNewPreset() {
     const max = Math.min(4, Number(this.config.max_presets || 4));
     if (this._presets.length >= max) {
-      this._showToast(`Es können maximal ${max} Ansichten gespeichert werden.`);
+      this._showToast(this._t("max_views", { max }));
       return;
     }
     const { name, icon } = this._presetFormValues();
     if (!name) {
-      this._showToast("Bitte einen Namen für die Ansicht eingeben.");
+      this._showToast(this._t("enter_name"));
       return;
     }
     const preset = { name, icon, ...this._currentView(), temporary: true };
@@ -528,39 +904,39 @@ class Ha360CameraCard extends HTMLElement {
     this._writeTempPresets();
     this._renderPresetButtons();
     this._closePresetEditor();
-    this._showToast(`Ansicht „${name}“ gespeichert.`);
+    this._showToast(this._t("view_saved", { name }));
   }
 
   _overwritePreset() {
     const index = this._selectedPresetIndex;
     if (index === undefined || !this._presets[index]) {
-      this._showToast("Bitte zuerst eine gespeicherte Ansicht auswählen.");
+      this._showToast(this._t("select_view_first"));
       return;
     }
     const { name, icon } = this._presetFormValues();
     if (!name) {
-      this._showToast("Bitte einen Namen für die Ansicht eingeben.");
+      this._showToast(this._t("enter_name"));
       return;
     }
     const preset = this._presets[index];
-    if (!preset.temporary) { this._showToast("Feste YAML-Ansichten können nur im Karteneditor geändert werden."); return; }
+    if (!preset.temporary) { this._showToast(this._t("yaml_view_edit")); return; }
     const tempIndex = index - this._permanentPresets.length;
     this._tempPresets[tempIndex] = { name, icon, ...this._currentView(), temporary: true };
     this._presets = [...this._permanentPresets, ...this._tempPresets].slice(0, 4);
     this._writeTempPresets();
     this._renderPresetButtons();
     this._closePresetEditor();
-    this._showToast(`Ansicht „${name}“ überschrieben.`);
+    this._showToast(this._t("view_overwritten", { name }));
   }
 
   _deletePreset() {
     const index = this._selectedPresetIndex;
     if (index === undefined || !this._presets[index]) {
-      this._showToast("Bitte zuerst eine gespeicherte Ansicht auswählen.");
+      this._showToast(this._t("select_view_first"));
       return;
     }
     const preset = this._presets[index];
-    if (!preset.temporary) { this._showToast("Feste YAML-Ansichten können nur im Karteneditor gelöscht werden."); return; }
+    if (!preset.temporary) { this._showToast(this._t("yaml_view_delete")); return; }
     const name = preset.name;
     const tempIndex = index - this._permanentPresets.length;
     this._tempPresets.splice(tempIndex, 1);
@@ -571,7 +947,7 @@ class Ha360CameraCard extends HTMLElement {
     if (this._presetNameInput) this._presetNameInput.value = "";
     if (this._presetIconPicker) this._presetIconPicker.value = "mdi:camera-marker";
     this._closePresetEditor();
-    this._showToast(`Ansicht „${name}“ gelöscht.`);
+    this._showToast(this._t("view_deleted", { name }));
   }
 
   _bindControls() {
@@ -779,7 +1155,7 @@ class Ha360CameraCard extends HTMLElement {
     if (!source) return "";
     const mediaId = typeof source === "object" ? source.media_content_id : null;
     if (mediaId && mediaId.startsWith("media-source://")) {
-      if (!this._hass?.callWS) throw new Error("Home Assistant Media Source kann nicht aufgelöst werden.");
+      if (!this._hass?.callWS) throw new Error(this._t("media_source_unresolved"));
       const resolved = await this._hass.callWS({
         type: "media_source/resolve_media",
         media_content_id: mediaId,
@@ -791,7 +1167,7 @@ class Ha360CameraCard extends HTMLElement {
   }
 
   async _loadStaticImage(url, cacheBust = false) {
-    if (!url) throw new Error("Keine Bild-URL konfiguriert.");
+    if (!url) throw new Error(this._t("no_image_url"));
     this._sourceKind = "image";
     this._textureSource = this._image;
     this._video.pause();
@@ -802,7 +1178,7 @@ class Ha360CameraCard extends HTMLElement {
     const sourceUrl = cacheBust ? this._cacheBustedImageUrl(resolvedImageUrl) : this._resolveUrl(resolvedImageUrl);
     await new Promise((resolve, reject) => {
       this._image.onload = () => resolve();
-      this._image.onerror = () => reject(new Error("Bild konnte nicht geladen werden. Prüfe URL, Rechte und CORS."));
+      this._image.onerror = () => reject(new Error(this._t("image_load_failed")));
       this._image.src = sourceUrl;
     });
     this._message.style.display = "none";
@@ -821,14 +1197,14 @@ class Ha360CameraCard extends HTMLElement {
     const file = event.target?.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      this._showToast("Bitte eine JPG-, PNG- oder WebP-Datei auswählen.");
+      this._showToast(this._t("choose_image_file"));
       return;
     }
     if (this._objectImageUrl) URL.revokeObjectURL(this._objectImageUrl);
     this._objectImageUrl = URL.createObjectURL(file);
     try {
       await this._loadStaticImage(this._objectImageUrl);
-      this._showToast(`Bild geöffnet: ${file.name}`);
+      this._showToast(this._t("image_opened", { file: file.name }));
     } catch (err) {
       this._setError(err.message);
     }
@@ -862,14 +1238,14 @@ class Ha360CameraCard extends HTMLElement {
         this._copyTextFallback(yaml);
       }
       this._showValuesOverlay(true);
-        this._showToast(`${presetName} als YAML in die Zwischenablage kopiert.`);
+        this._showToast(this._t("copied_yaml", { name: presetName }));
       console.info("UniFi AI 360 View Card – kopiertes YAML:\n" + yaml);
     } catch (err) {
       try {
         this._copyTextFallback(yaml);
-        this._showToast(`${presetName} als YAML in die Zwischenablage kopiert.`);
+        this._showToast(this._t("copied_yaml", { name: presetName }));
       } catch (fallbackError) {
-        this._showToast("Kopieren nicht möglich. Browser-Berechtigung für die Zwischenablage prüfen.");
+        this._showToast(this._t("copy_failed"));
         console.error("UniFi AI 360 View Card – Zwischenablagefehler", err, fallbackError);
       }
     }
@@ -953,7 +1329,7 @@ fov: ${fov}`;
 
   _initWebGL() {
     const gl = this._canvas.getContext("webgl", { antialias: true, alpha: false });
-    if (!gl) throw new Error("WebGL wird von diesem Browser nicht unterstützt.");
+    if (!gl) throw new Error(this._t("webgl_unsupported"));
     this._gl = gl;
 
     const vertexSource = `
@@ -1166,9 +1542,7 @@ fov: ${fov}`;
         gl.uniform1f(this._uniforms.u_mount_roll, this._deg(mounting.roll));
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       } catch (err) {
-        this._setError(
-          "Der Browser blockiert den Videostream als WebGL-Textur. Prüfe HTTPS, CORS und denselben Ursprung."
-        );
+        this._setError(this._t("webgl_blocked"));
       }
     }
     this._raf = requestAnimationFrame(() => this._animate());
@@ -1210,7 +1584,7 @@ fov: ${fov}`;
     });
 
     if (!response.ok) {
-      throw new Error(`WHEP antwortet mit HTTP ${response.status}`);
+      throw new Error(this._t("whep_http", { status: response.status }));
     }
 
     const answerSdp = await response.text();
@@ -1279,7 +1653,19 @@ fov: ${fov}`;
 }
 
 class Ha360CameraCardEditor extends HTMLElement {
-  set hass(hass) { this._hass = hass; }
+  set hass(hass) {
+    const previous = this._language();
+    this._hass = hass;
+    if (this._config && this._language() !== previous) this._render();
+  }
+
+  _language() {
+    return ha360Language(this._config, this._hass);
+  }
+
+  _t(key, vars) {
+    return ha360Translate(this._language(), key, vars);
+  }
 
   setConfig(config) {
     this._config = { ...config };
@@ -1303,31 +1689,32 @@ class Ha360CameraCardEditor extends HTMLElement {
         h3{margin:0;font-size:15px} label{display:grid;gap:5px;font-size:13px} input,select{box-sizing:border-box;width:100%;padding:10px;border-radius:8px;border:1px solid var(--divider-color);color:var(--primary-text-color);background:var(--card-background-color)} input:disabled,select:disabled{opacity:.75;background:var(--secondary-background-color);cursor:not-allowed}
         .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mounting-preview{display:grid;place-items:center;min-height:105px;padding:12px;border-radius:10px;background:var(--secondary-background-color);font-size:36px}.mounting-preview .camera{display:inline-block;transform:rotate(var(--mount-rotation));transition:transform .2s ease}.mounting-note{font-size:12px;color:var(--secondary-text-color)}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.preset-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--divider-color);border-radius:10px}.preset-actions{grid-column:1/-1;display:flex;gap:8px}.preset-actions button,.import{padding:8px 12px;border:0;border-radius:8px;cursor:pointer}.danger{background:var(--error-color);color:white} small{color:var(--secondary-text-color)}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--divider-color);padding-bottom:8px}.tab{padding:8px 12px;border:0;border-radius:8px;background:var(--secondary-background-color);color:var(--primary-text-color);cursor:pointer}.tab.active{background:var(--primary-color);color:var(--text-primary-color,#fff)}.tab-panel[hidden]{display:none}.home-actions{display:flex;gap:8px;flex-wrap:wrap}.home-actions button{padding:9px 12px;border:0;border-radius:8px;cursor:pointer}.media-selector-wrap{display:grid;gap:6px}
       </style>
-      <div class="editor">
-        <div class="editor-version"><b>HA 360 Camera Card</b><div class="editor-version-info"><span>Version / Build ${HA360_VERSION}</span><a class="help-link" href="https://github.com/marios774/ha-360-camera-card#readme" target="_blank" rel="noopener noreferrer" title="GitHub-Hilfe öffnen" aria-label="GitHub-Hilfe öffnen"><ha-icon icon="mdi:help-circle-outline"></ha-icon></a></div></div>
-        <div class="section"><h3>Allgemein</h3>${this._input("title","Titel")}
-          <label>Quellentyp<select data-key="source_type">${[["auto","Automatisch"],["webrtc","WebRTC / WHEP"],["video","Video-URL"],["image","Statisches Bild (JPG/PNG)"]].map(([v,l])=>`<option value="${v}" ${(this._config.source_type||"auto")===v?"selected":""}>${l}</option>`).join("")}</select></label>
+      <div class="editor" dir="${ha360Direction(this._language())}">
+        <div class="editor-version"><b>HA 360 Camera Card</b><div class="editor-version-info"><span>${this._t("version_build")} ${HA360_VERSION}</span><a class="help-link" href="https://github.com/marios774/ha-360-camera-card#readme" target="_blank" rel="noopener noreferrer" title="${this._t("help")}" aria-label="${this._t("help")}"><ha-icon icon="mdi:help-circle-outline"></ha-icon></a></div></div>
+        <div class="section"><h3>${this._t("general")}</h3>${this._input("title",this._t("title"))}
+          <label>${this._t("language")}<select data-key="language">${[["auto",this._t("language_auto")],...Object.entries(HA360_LANGUAGE_NAMES)].map(([v,l])=>`<option value="${v}" ${(this._config.language||"auto")===v?"selected":""}>${l}</option>`).join("")}</select></label>
+          <label>${this._t("source_type")}<select data-key="source_type">${[["auto",this._t("src_auto")],["webrtc","WebRTC / WHEP"],["video",this._t("src_video")],["image",this._t("src_image")]].map(([v,l])=>`<option value="${v}" ${(this._config.source_type||"auto")===v?"selected":""}>${l}</option>`).join("")}</select></label>
           ${this._sourceFields()}
-          <label>Kameraprofil<select data-key="camera_profile">${[["generic","Generic"],["unifi_ai360","UniFi AI360"],["unifi_g6_pro_360","UniFi G6 Pro 360"],["generic_circular_fisheye","Generic circular fisheye"]].map(([v,l])=>`<option value="${v}" ${this._config.camera_profile===v?"selected":""}>${l}</option>`).join("")}</select></label>
-          <div class="grid">${this._number("height","Höhe")}${this._number("step","Schrittweite")}</div></div>
+          <label>${this._t("camera_profile")}<select data-key="camera_profile">${[["generic",this._t("profile_generic")],["unifi_ai360","UniFi AI360"],["unifi_g6_pro_360","UniFi G6 Pro 360"],["generic_circular_fisheye",this._t("profile_generic_circular")]].map(([v,l])=>`<option value="${v}" ${this._config.camera_profile===v?"selected":""}>${l}</option>`).join("")}</select></label>
+          <div class="grid">${this._number("height",this._t("height"))}${this._number("step",this._t("step"))}</div></div>
         ${this._mountingSection()}
-        <div class="section"><h3>Kameraprofil, Home & Ansichten</h3>
-          <div class="tabs"><button class="${tabClass("profile")}" data-tab="profile">Kameraprofil</button><button class="${tabClass("home")}" data-tab="home">Home-Position</button><button class="${tabClass("presets")}" data-tab="presets">Gespeicherte Ansichten</button></div>
+        <div class="section"><h3>${this._t("profile_home_views")}</h3>
+          <div class="tabs"><button class="${tabClass("profile")}" data-tab="profile">${this._t("camera_profile")}</button><button class="${tabClass("home")}" data-tab="home">${this._t("tab_home")}</button><button class="${tabClass("presets")}" data-tab="presets">${this._t("saved_views")}</button></div>
           <div class="tab-panel" data-tab-panel="profile" ${tabHidden("profile")}>${this._calibrationFields()}</div>
           <div class="tab-panel" data-tab-panel="home" ${tabHidden("home")}>
-            <small>Diese Werte verwendet die Home-Taste.</small>
+            <small>${this._t("home_hint")}</small>
             <div class="grid">${this._number("yaw","Yaw")}${this._number("pitch","Pitch")}${this._number("roll","Roll")}${this._number("fov","FOV")}</div>
-            <div class="home-actions"><button data-use-current-home>Aktuelle Darstellung als Home übernehmen</button>${this._g6WallCalibrationButton()}</div>
+            <div class="home-actions"><button data-use-current-home>${this._t("use_current_home")}</button>${this._g6WallCalibrationButton()}</div>
           </div>
           <div class="tab-panel" data-tab-panel="presets" ${tabHidden("presets")}>
-            <small>Diese Ansichten werden in der Karten-YAML gespeichert.</small>
+            <small>${this._t("presets_hint")}</small>
             <div id="preset-list">${presets.map((p,i)=>this._presetRow(p,i)).join("")}</div>
-            ${presets.length<4?'<button class="import" data-add-preset>Neue feste Ansicht</button>':''}
-            ${tempPresets.length?`<h3>Temporäre Ansichten</h3><small>Mit „Übernehmen“ wird die Ansicht fest in der YAML-Konfiguration gespeichert.</small>${tempPresets.map((p,i)=>`<div class="preset-row"><b>${this._escape(p.name||`Ansicht ${i+1}`)}</b><ha-icon icon="${this._escape(p.icon||'mdi:camera-marker')}"></ha-icon><div class="preset-actions"><button data-import-temp="${i}">Übernehmen</button><button class="danger" data-delete-temp="${i}">Verwerfen</button></div></div>`).join('')}`:''}
+            ${presets.length<4?`<button class="import" data-add-preset>${this._t("add_preset")}</button>`:''}
+            ${tempPresets.length?`<h3>${this._t("temp_views")}</h3><small>${this._t("temp_hint")}</small>${tempPresets.map((p,i)=>`<div class="preset-row"><b>${this._escape(p.name||this._t("view_n",{n:i+1}))}</b><ha-icon icon="${this._escape(p.icon||'mdi:camera-marker')}"></ha-icon><div class="preset-actions"><button data-import-temp="${i}">${this._t("keep")}</button><button class="danger" data-delete-temp="${i}">${this._t("discard")}</button></div></div>`).join('')}`:''}
           </div>
         </div>
-        <div class="section"><h3>Darstellung und Bedienung</h3>
-          <label class="check"><input type="checkbox" data-key="controls" ${checked("controls")}>Bedienelemente anzeigen</label><label class="check"><input type="checkbox" data-key="keyboard" ${checked("keyboard")}>Tastatursteuerung</label><label class="check"><input type="checkbox" data-key="preset_editor" ${checked("preset_editor")}>Temporäre Ansicht in der Karte speichern</label><label class="check"><input type="checkbox" data-key="mirror" ${checked("mirror",false)}>Bild spiegeln</label><label class="check"><input type="checkbox" data-key="muted" ${checked("muted")}>Stream stummschalten</label></div>
+        <div class="section"><h3>${this._t("display_controls")}</h3>
+          <label class="check"><input type="checkbox" data-key="controls" ${checked("controls")}>${this._t("show_controls")}</label><label class="check"><input type="checkbox" data-key="keyboard" ${checked("keyboard")}>${this._t("keyboard")}</label><label class="check"><input type="checkbox" data-key="preset_editor" ${checked("preset_editor")}>${this._t("preset_editor")}</label><label class="check"><input type="checkbox" data-key="mirror" ${checked("mirror",false)}>${this._t("mirror")}</label><label class="check"><input type="checkbox" data-key="muted" ${checked("muted")}>${this._t("muted")}</label></div>
       </div>`;
     this.querySelectorAll("[data-key]").forEach(el=>{el.addEventListener("change",()=>this._change(el));if(el.tagName==="INPUT"&&el.type!=="checkbox")el.addEventListener("input",()=>this._change(el));});
     this.querySelectorAll('[data-preset-field]').forEach(el => {
@@ -1348,14 +1735,14 @@ class Ha360CameraCardEditor extends HTMLElement {
   _sourceFields() {
     const type = String(this._config.source_type || "auto");
     if (type === "image") {
-      return `<div class="media-selector-wrap"><label>Bild aus Medien auswählen</label><ha-selector class="image-media-selector"></ha-selector></div>
-        ${this._input("image_url", "Bild-URL / manueller Pfad")}
-        <div class="grid">${this._number("image_refresh_interval", "Aktualisierung (Sek., 0 = aus)")}</div>
-        <small>Über die Medienauswahl kannst du Bilder per Maus aus Home Assistants Medienbrowser wählen. Alternativ: /local/snapshots/last_motion.jpg.</small>`;
+      return `<div class="media-selector-wrap"><label>${this._t("pick_media")}</label><ha-selector class="image-media-selector"></ha-selector></div>
+        ${this._input("image_url", this._t("image_url_manual"))}
+        <div class="grid">${this._number("image_refresh_interval", this._t("image_refresh"))}</div>
+        <small>${this._t("media_hint")}</small>`;
     }
-    if (type === "video") return this._input("url", "Video-URL");
-    if (type === "webrtc") return this._input("whep_url", "WHEP-URL");
-    return `${this._input("whep_url", "WHEP-URL")}${this._input("image_url", "Alternative Bild-URL")}`;
+    if (type === "video") return this._input("url", this._t("video_url"));
+    if (type === "webrtc") return this._input("whep_url", this._t("whep_url"));
+    return `${this._input("whep_url", this._t("whep_url"))}${this._input("image_url", this._t("alt_image_url"))}`;
   }
 
   _setupMediaSelector() {
@@ -1393,7 +1780,7 @@ class Ha360CameraCardEditor extends HTMLElement {
       this._config.mounting_mode !== "wall" ||
       Number(this._config.mounting_rotation || 0) !== 0
     ) return "";
-    return '<button data-apply-g6-wall>G6 Pro 360 Wandkalibrierung übernehmen</button>';
+    return `<button data-apply-g6-wall>${this._t("g6_wall")}</button>`;
   }
 
   _applyG6WallCalibration() {
@@ -1416,12 +1803,12 @@ class Ha360CameraCardEditor extends HTMLElement {
     const effective = this._effectiveCalibration();
     const number = (key, label) => `<label>${label}<input type="number" data-key="${key}" value="${effective[key] ?? ""}"></label>`;
     const checkbox = (key, label) => `<label class="check"><input type="checkbox" data-key="${key}" ${effective[key] ? "checked" : ""}>${label}</label>`;
-    return `<small>Alle Werte des gewählten Kameraprofils sind sichtbar und direkt änderbar.</small>
-      <button class="import" data-reset-camera-profile>Gespeicherte Profilwerte wiederherstellen</button>
-      <label>Projektion<select data-key="projection">${["hemisphere","rectilinear"].map(value=>`<option value="${value}" ${(effective.projection||"hemisphere")===value?"selected":""}>${value}</option>`).join("")}</select></label>
-      <div class="grid">${number("fisheye_fov","Fisheye-FOV")}${number("circle_radius","Kreisradius")}${number("center_x","Mittelpunkt X")}${number("center_y","Mittelpunkt Y")}${number("rotate","Bilddrehung")}${number("roll","Roll")}${number("fov","FOV")}</div>
+    return `<small>${this._t("calib_hint")}</small>
+      <button class="import" data-reset-camera-profile>${this._t("restore_profile")}</button>
+      <label>${this._t("projection")}<select data-key="projection">${["hemisphere","rectilinear"].map(value=>`<option value="${value}" ${(effective.projection||"hemisphere")===value?"selected":""}>${value}</option>`).join("")}</select></label>
+      <div class="grid">${number("fisheye_fov",this._t("fisheye_fov"))}${number("circle_radius",this._t("circle_radius"))}${number("center_x",this._t("center_x"))}${number("center_y",this._t("center_y"))}${number("rotate",this._t("rotate"))}${number("roll","Roll")}${number("fov","FOV")}</div>
       <div class="grid">${number("yaw_min","Yaw min")}${number("pitch_min","Pitch min")}${number("yaw_max","Yaw max")}${number("pitch_max","Pitch max")}${number("yaw","Yaw")}${number("pitch","Pitch")}</div>
-      ${checkbox("mirror","Bild spiegeln")}${checkbox("invert_x","Maus X invertieren")}${checkbox("invert_y","Maus Y invertieren")}${checkbox("control_invert_x","Bedienung X invertieren")}${checkbox("control_invert_y","Bedienung Y invertieren")}`;
+      ${checkbox("mirror",this._t("mirror"))}${checkbox("invert_x",this._t("invert_mouse_x"))}${checkbox("invert_y",this._t("invert_mouse_y"))}${checkbox("control_invert_x",this._t("invert_controls_x"))}${checkbox("control_invert_y",this._t("invert_controls_y"))}`;
   }
 
   _profileCalibration(profileName = this._config.camera_profile || "generic") {
@@ -1449,25 +1836,25 @@ class Ha360CameraCardEditor extends HTMLElement {
     const mode = this._config.mounting_mode || "ceiling";
     const rotation = Number(this._config.mounting_rotation || 0);
     const modes = [
-      ["ceiling", "Nach unten / normale Montage"],
-      ["up", "Nach oben"],
-      ["wall", "Wand"],
-      ["roof", "Dach / Schräge"],
-      ["custom", "Benutzerdefiniert"],
+      ["ceiling", this._t("mount_ceiling")],
+      ["up", this._t("mount_up")],
+      ["wall", this._t("mount_wall")],
+      ["roof", this._t("mount_roof")],
+      ["custom", this._t("mount_custom")],
     ];
     const modeFields = mode === "roof"
-      ? this._number("mounting_tilt", "Neigungswinkel (°)")
+      ? this._number("mounting_tilt", this._t("tilt"))
       : mode === "custom"
-        ? `<div class="grid">${this._number("mounting_yaw", "Montage-Yaw")}${this._number("mounting_pitch", "Montage-Pitch")}${this._number("mounting_roll", "Montage-Roll")}</div>`
+        ? `<div class="grid">${this._number("mounting_yaw", this._t("mount_yaw"))}${this._number("mounting_pitch", this._t("mount_pitch"))}${this._number("mounting_roll", this._t("mount_roll"))}</div>`
         : "";
     const symbols = { ceiling: "⌄📷", down: "⌄📷", up: "📷⌃", wall: "📷→", roof: "╱📷", custom: "📷" };
-    return `<div class="section"><h3>Kameramontage</h3>
-      <small>Passt Maus-, Touch-, Tastatur- und Buttonsteuerung an die Einbaulage an. Die Bildkalibrierung bleibt unverändert.</small>
-      <label>Installation<select data-key="mounting_mode">${modes.map(([v,l])=>`<option value="${v}" ${mode===v?"selected":""}>${l}</option>`).join("")}</select></label>
-      <label>Drehung<select data-key="mounting_rotation">${[0,90,180,270].map(v=>`<option value="${v}" ${rotation===v?"selected":""}>${v}°</option>`).join("")}</select></label>
+    return `<div class="section"><h3>${this._t("mounting")}</h3>
+      <small>${this._t("mounting_hint")}</small>
+      <label>${this._t("installation")}<select data-key="mounting_mode">${modes.map(([v,l])=>`<option value="${v}" ${mode===v?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label>${this._t("rotation")}<select data-key="mounting_rotation">${[0,90,180,270].map(v=>`<option value="${v}" ${rotation===v?"selected":""}>${v}°</option>`).join("")}</select></label>
       ${modeFields}
       <div class="mounting-preview" data-mounting-preview style="--mount-rotation:${rotation}deg"><span class="camera">${symbols[mode] || "📷"}</span></div>
-      <div class="mounting-note">Die Steuerachsen werden entsprechend der optischen Kameraachse gekippt. Die normale Montage nach unten bleibt unverändert.</div>
+      <div class="mounting-note">${this._t("mounting_note")}</div>
     </div>`;
   }
 
@@ -1477,11 +1864,11 @@ class Ha360CameraCardEditor extends HTMLElement {
     preview.style.setProperty("--mount-rotation", `${Number(this._config.mounting_rotation || 0)}deg`);
   }
 
-  _presetRow(preset,index){return `<div class="preset-row"><label>Name<input data-preset-field="name" data-preset-index="${index}" value="${this._escape(preset.name||'')}"></label><label>Symbol<ha-icon-picker data-preset-field="icon" data-preset-index="${index}" value="${this._escape(preset.icon||'mdi:camera-marker')}"></ha-icon-picker></label><label>Yaw<input type="number" data-preset-field="yaw" data-preset-index="${index}" value="${preset.yaw??0}"></label><label>Pitch<input type="number" data-preset-field="pitch" data-preset-index="${index}" value="${preset.pitch??0}"></label><label>Roll<input type="number" data-preset-field="roll" data-preset-index="${index}" value="${preset.roll??0}"></label><label>FOV<input type="number" data-preset-field="fov" data-preset-index="${index}" value="${preset.fov??95}"></label><div class="preset-actions"><button class="danger" data-delete-preset="${index}">Löschen</button></div></div>`}
+  _presetRow(preset,index){return `<div class="preset-row"><label>${this._t("name")}<input data-preset-field="name" data-preset-index="${index}" value="${this._escape(preset.name||'')}"></label><label>${this._t("icon")}<ha-icon-picker data-preset-field="icon" data-preset-index="${index}" value="${this._escape(preset.icon||'mdi:camera-marker')}"></ha-icon-picker></label><label>Yaw<input type="number" data-preset-field="yaw" data-preset-index="${index}" value="${preset.yaw??0}"></label><label>Pitch<input type="number" data-preset-field="pitch" data-preset-index="${index}" value="${preset.pitch??0}"></label><label>Roll<input type="number" data-preset-field="roll" data-preset-index="${index}" value="${preset.roll??0}"></label><label>FOV<input type="number" data-preset-field="fov" data-preset-index="${index}" value="${preset.fov??95}"></label><div class="preset-actions"><button class="danger" data-delete-preset="${index}">${this._t("delete")}</button></div></div>`}
   _emit(config){this._config=config;this.dispatchEvent(new CustomEvent('config-changed',{detail:{config},bubbles:true,composed:true}));}
   _updatePresetField(el,event){const config={...this._config,presets:[...(this._config.presets||[])]};const i=Number(el.dataset.presetIndex);config.presets[i]={...config.presets[i]};let v=event?.detail?.value??el.value;if(el.type==='number')v=Number(v);config.presets[i][el.dataset.presetField]=v;this._emit(config)}
   _deletePermanentPreset(i){const config={...this._config,presets:[...(this._config.presets||[])]};config.presets.splice(i,1);this._emit(config);this._render()}
-  _addPermanentPreset(){const config={...this._config,presets:[...(this._config.presets||[])]};if(config.presets.length>=4)return;config.presets.push({name:`Ansicht ${config.presets.length+1}`,icon:'mdi:camera-marker',yaw:Number(config.yaw||0),pitch:Number(config.pitch||0),roll:Number(config.roll||0),fov:Number(config.fov||95)});this._emit(config);this._render()}
+  _addPermanentPreset(){const config={...this._config,presets:[...(this._config.presets||[])]};if(config.presets.length>=4)return;config.presets.push({name:this._t("view_n",{n:config.presets.length+1}),icon:'mdi:camera-marker',yaw:Number(config.yaw||0),pitch:Number(config.pitch||0),roll:Number(config.roll||0),fov:Number(config.fov||95)});this._emit(config);this._render()}
   _importTempPreset(i,temp){const config={...this._config,presets:[...(this._config.presets||[])]};if(config.presets.length>=4)return;const p={...temp[i]};delete p.temporary;config.presets.push(p);temp.splice(i,1);localStorage.setItem(`${config.storage_key||'unifi-ai360-view-card'}:temp-presets`,JSON.stringify(temp));this._emit(config);this._render()}
   _deleteTempPreset(i,temp,key){temp.splice(i,1);localStorage.setItem(`${key}:temp-presets`,JSON.stringify(temp));this._render()}
 
@@ -1500,7 +1887,7 @@ class Ha360CameraCardEditor extends HTMLElement {
     else if (element.type === "number") value = element.value === "" ? undefined : Number(element.value);
     else if (["mounting_rotation"].includes(element.dataset.key)) value = Number(element.value);
     else value = element.value;
-    if (value === undefined || value === "") delete config[element.dataset.key];
+    if (value === undefined || value === "" || (element.dataset.key === "language" && value === "auto")) delete config[element.dataset.key];
     else config[element.dataset.key] = value;
     if (element.dataset.key === "camera_profile") {
       for (const key of CALIBRATION_KEYS) delete config[key];
@@ -1523,6 +1910,7 @@ class Ha360CameraCardEditor extends HTMLElement {
       detail: { config }, bubbles: true, composed: true
     }));
     if (["camera_profile", "mounting_mode", "source_type"].includes(element.dataset.key)) this._render();
+    else if (element.dataset.key === "language") this._render();
     else if (element.dataset.key.startsWith("mounting_")) this._updateMountingPreview();
   }
   _escape(value) {
